@@ -1,0 +1,67 @@
+{
+  "name": "assistant-ia-local",
+  "version": "1.0.0",
+  "description": "Assistant IA bureau — Electron + Python + Ollama",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run compile:watch\" \"wait-on dist/main.js && electron .\"",
+    "compile": "tsc --project tsconfig.json",
+    "compile:watch": "tsc --project tsconfig.json --watch",
+    "start": "npm run compile && electron .",
+    "build": "npm run compile && electron-builder",
+    "build:win": "npm run compile && electron-builder --win",
+    "pack": "electron-builder --dir"
+  },
+  "author": "Votre Nom",
+  "license": "MIT",
+  "keywords": ["electron", "assistant", "ia", "ollama", "python"],
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "concurrently": "^8.2.2",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.4.5",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "marked": "^12.0.0"
+  },
+  "build": {
+    "appId": "com.assistant.ia.local",
+    "productName": "Assistant IA",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/index.html",
+      "electron/styles.css",
+      "electron/assets/**/*",
+      "backend/**/*",
+      "!backend/__pycache__",
+      "!backend/*.pyc"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "electron/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": ["**/*", "!__pycache__", "!*.pyc"]
+      }
+    ]
+  }
+}
